@@ -59,7 +59,12 @@ log = logging.getLogger(__name__)
 # CONFIG
 # =====================================================================================
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "8599591220:AAHAffRWjdVZ8Ah8FPN9JUOaJBnCUSOj96c")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+if not BOT_TOKEN:
+    raise RuntimeError(
+        "Переменная окружения BOT_TOKEN не задана. "
+        "Укажи её в Railway: Settings → Variables → BOT_TOKEN."
+    )
 
 SUPPORT_CONTACTS = ["@HEPATOB", "@qqqqrent"]
 
